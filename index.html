@@ -607,22 +607,6 @@
       transform: scale(1.06) translateY(-3px);
     }
 
-    .promo-watermark {
-      position: absolute;
-      right: -8px;
-      bottom: -12px;
-      width: 104px;
-      height: 104px;
-      color: rgba(255, 255, 255, 0.24);
-      pointer-events: none;
-      z-index: 1;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .promo-card:hover .promo-watermark {
-      transform: scale(1.07) rotate(-4deg);
-    }
-
     .promo-content {
       position: relative;
       z-index: 2;
@@ -1109,9 +1093,7 @@
               <div class="promo-halo" aria-hidden="true"></div>
               <svg class="promo-sparkle sp1" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
               <svg class="promo-sparkle sp2" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
-              <svg class="promo-watermark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <path d="M68 12L30 68h26l-6 40 40-56H62l6-40z" fill="currentColor"/>
-              </svg>
+              <img class="promo-art" src="https://raw.githubusercontent.com/Nflar/Onyx/main/assets/onyx_promo_boosty.png" alt="" onerror="this.style.display='none'" />
               <div class="promo-content">
                 <span class="promo-tag">Mir · SBP · CIS · Cards</span>
                 <h2 class="promo-title">Boosty</h2>
