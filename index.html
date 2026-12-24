@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onyx — Support & Script</title>
+  <style>
+    :root {
+      --bg: #111113;
+      --surface: #1b1b1e;
+      --surface-hover: #242429;
+      --border: #2c2c31;
+      --text: #f4f4f6;
+      --muted: #9a9aa4;
+      --pink-grad: linear-gradient(135deg, #ec3878 0%, #c95ea5 100%);
+      --blue-grad: linear-gradient(135deg, #2563eb 0%, #3b9eff 100%);
+      --orange-grad: linear-gradient(135deg, #f15f2c 0%, #ff8a3d 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #27272c;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .version {
+      font-size: 12px;
+      color: var(--muted);
+      background: #232328;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Support Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 155px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .card.kofi { background: var(--pink-grad); }
+    .card.boosty { background: var(--orange-grad); }
+    .card.discord { background: var(--blue-grad); }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+    }
+
+    .btn-pill {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111113;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections (Script & Notes) */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: #2b2b31;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #35353d;
+    }
+
+    .code-box {
+      background: #121215;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 13px;
+      color: #e2e2ea;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Notes */
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-item {
+      background: #151518;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d4d4dc;
+    }
+
+    .note-date {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">X</div>
+        <div>
+          <h1>onyx</h1>
+        </div>
+      </div>
+      <span class="version">v1.0 • Support Hub</span>
+    </header>
+
+    <!-- Support & Community Cards -->
+    <section class="grid">
+      <a class="card kofi" href="https://ko-fi.com/YOUR_KOFI_USERNAME" target="_blank" rel="noopener">
+        <div>
+          <h2>Ko-fi</h2>
+          <p>Support development using EU, USA, Ukraine & worldwide cards or PayPal.</p>
+        </div>
+        <span class="btn-pill">Support on Ko-fi ↗</span>
+      </a>
+
+      <a class="card boosty" href="https://boosty.to/YOUR_BOOSTY_USERNAME" target="_blank" rel="noopener">
+        <div>
+          <h2>Boosty</h2>
+          <p>Best option for Russian & CIS cards (Mir / SBP) and international cards.</p>
+        </div>
+        <span class="btn-pill">Support on Boosty ↗</span>
+      </a>
+
+      <a class="card discord" href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener">
+        <div>
+          <h2>Discord</h2>
+          <p>Show your support, report bugs, share feedback, and get the latest updates.</p>
+        </div>
+        <span class="btn-pill">Join Discord ↗</span>
+      </a>
+    </section>
+
+    <!-- Script Box -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Script</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyScript()">Copy Script</button>
+      </div>
+      <div class="code-box" id="scriptText">loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/script.lua"))()</div>
+    </section>
+
+    <!-- Notes / Updates -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Notes & Updates</span>
+      </div>
+      <ul class="notes-list">
+        <li class="note-item">
+          <span class="note-date">2026-12-24 • v1.0</span><br />
+          Thank you for supporting Onyx! If your card gets declined on Ko-fi, try Boosty instead.
+        </li>
+        <li class="note-item">
+          <span class="note-date">Feedback</span><br />
+          Found a bug or want to suggest a feature? Drop a message in our Discord server.
+        </li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      onyx project • Thanks for your support
+    </div>
+  </main>
+
+  <script>
+    function copyScript() {
+      const text = document.getElementById('scriptText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const
