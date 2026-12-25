@@ -1,2 +1,3 @@
 # Onyx
-Support page
+[Support page
+](https://tryonyx.cc/)
